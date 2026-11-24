@@ -17,8 +17,10 @@ Write in ASD-STE100 Simplified Technical English: PR titles and descriptions, co
 - Write articles ("the", "a") and do not drop words to make a sentence shorter. Put a noun after "this" and "that" ("this change", not "this").
 - Use lists for steps and for parallel items. Give numbers with their units.
 - No em dashes, semicolons, LLM fluff or "It's not X, it's Y". No emoji. Never hard-wrap lines.
+- No offers or check-ins anywhere: no "I'd be happy to...", "happy to...", "feel free to..." or "let me know if...". End on the last piece of content.
 - Slack messages and emails stay short: lead with the point and link the PR or issue for details.
 - Code review comments keep the conventional-comments format below. Write their text in STE.
+- Exception, short acks: when a maintainer asks for a change and you did exactly that, reply casually in a few words ("sure. done!", "good catch, fixed"). Don't restate or explain the change. Write more only if the change differs from the ask, you need a decision, or you disagree.
 
 ## Chat replies to George
 

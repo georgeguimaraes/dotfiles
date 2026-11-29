@@ -1,10 +1,10 @@
-{{ if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
-# mise config hash: {{ include "private_dot_config/private_mise/config.toml" | sha256sum }}
+# mise config hash: {{ includeTemplate "private_dot_config/private_mise/config.toml.tmpl" . | sha256sum }}
 set -euo pipefail
+{{ if eq .chezmoi.os "darwin" -}}
 eval "$(/opt/homebrew/bin/brew shellenv)"
+{{ end -}}
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
 cd "$HOME"
 mise install --yes
-{{ end -}}

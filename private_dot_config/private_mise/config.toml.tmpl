@@ -1,0 +1,14 @@
+[tools]
+erlang = "latest"
+elixir = "latest"
+node = "lts"
+{{- if eq .chezmoi.os "darwin" }}
+cargo-binstall = "latest"
+"cargo:tuicr" = "latest"
+"pipx:git-filter-repo" = "latest"
+{{- else }}
+
+[settings.erlang]
+precompiled_os = "{{ .chezmoi.osRelease.id }}-{{ .chezmoi.osRelease.versionID }}"
+compile = false
+{{- end }}

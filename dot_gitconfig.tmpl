@@ -1,7 +1,9 @@
 [user]
   name = George Guimarães
   email = george.guimaraes@gmail.com
+{{- if eq .chezmoi.os "darwin" }}
   signingkey = 20E86F6F5FC22FA7!
+{{- end }}
 
 [includeIf "hasconfig:remote.*.url:https://github.com/new-gen-ai/**"]
   path = ~/.config/git/config-new-gen-ai
@@ -54,12 +56,23 @@
   lg2 = log --graph --abbrev-commit --decorate --format=format:'%C(yellow)%h%C(reset) %C(white)%s%C(reset) %C(dim white)-%C(reset) %ar %C(dim white)<%an>%C(reset)%C(auto)%d%C(reset)%n' --all --stat
 	stashbox = git lfs install stash list | fzf --preview 'git stash show -p $(echo {} | cut -d: -f1) | bat --style=numbers --color=always -l diff' --preview-window=right:70% --bind 'enter:execute(git stash pop $(echo {} | cut -d: -f1))+abort' --bind 'ctrl-d:execute(git stash drop $(echo {} | cut -d: -f1))+reload(git stash list)'
 
+{{ if eq .chezmoi.os "darwin" -}}
 [commit]
   gpgsign = true
 
 [tag]
   gpgsign = true
 
+{{ else -}}
+[credential "https://github.com"]
+  helper =
+  helper = !gh auth git-credential
+
+[credential "https://gist.github.com"]
+  helper =
+  helper = !gh auth git-credential
+
+{{ end -}}
 [pull]
   rebase = true
   autostash = true

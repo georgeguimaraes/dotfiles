@@ -1,0 +1,6 @@
+{{ if ne .chezmoi.os "darwin" -}}
+[".config/nvim"]
+type = "git-repo"
+url = "https://github.com/georgeguimaraes/nvim-config.git"
+refreshPeriod = "168h"
+{{ end -}}

@@ -1,32 +1,26 @@
-{{ if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
 set -euo pipefail
+{{ if eq .chezmoi.os "darwin" -}}
 eval "$(/opt/homebrew/bin/brew shellenv)"
+{{- else -}}
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+{{- end }}
 
-brew bundle --no-upgrade --file=- <<'EOF'
-brew "zsh"
-brew "zsh-completions"
-brew "bash"
-brew "git"
+brew bundle --no-upgrade --file=- <<'BREWFILE'
 brew "git-lfs"
 brew "git-delta"
 brew "git-extras"
 brew "gh"
-brew "curl", link: true
 brew "wget"
-brew "coreutils"
-brew "gnu-tar"
-brew "rsync"
 brew "tree"
 brew "watch"
 brew "watchexec"
-brew "fswatch"
 brew "jq"
 brew "fx"
 brew "xh"
 brew "tz"
 
-brew "neovim", args: ["HEAD"]
+brew "neovim"{{ if eq .chezmoi.os "darwin" }}, args: ["HEAD"]{{ end }}
 brew "tree-sitter-cli"
 brew "luarocks"
 brew "ripgrep"
@@ -36,6 +30,7 @@ brew "markdownlint-cli2"
 brew "codespell"
 brew "vale"
 
+brew "zsh-completions"
 brew "bat"
 brew "eza"
 brew "zoxide"
@@ -52,6 +47,16 @@ brew "lazydocker"
 brew "chezmoi"
 brew "age"
 brew "topgrade"
+{{- if eq .chezmoi.os "darwin" }}
+
+brew "zsh"
+brew "bash"
+brew "git"
+brew "curl", link: true
+brew "coreutils"
+brew "gnu-tar"
+brew "rsync"
+brew "fswatch"
 
 brew "awscli"
 brew "kubernetes-cli"
@@ -81,5 +86,5 @@ cask "font-caskaydia-cove-nerd-font"
 cask "font-maple-mono"
 cask "font-monaspace"
 cask "font-inter"
-EOF
-{{ end -}}
+{{- end }}
+BREWFILE

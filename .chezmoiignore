@@ -1,1 +1,23 @@
 README.md
+{{ if ne .chezmoi.os "darwin" }}
+# macOS only: GUI apps, macOS paths, and secrets that need the age key
+.agents
+.aws
+.claude
+.codex
+.fzf.zsh
+.zsh/aws.zsh
+AGENTS.md
+Library
+.config/ghostty
+.config/rex
+.config/wezterm
+bin/Matching
+bin/Offending
+bin/upgrade-wezterm
+{{ else }}
+# Linux copies of the configs that macOS keeps in ~/Library/Application Support
+.config/eza
+.config/lazydocker
+.config/lazygit
+{{ end }}

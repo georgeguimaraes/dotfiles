@@ -128,7 +128,9 @@ alias lzd='TERM=screen-256color lazydocker'
 alias kk='TERM=screen-256color lazydocker'
 alias cat=bat
 alias y=yazi
+{{ if eq .chezmoi.os "darwin" -}}
 alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+{{ end -}}
 alias spelling-exceptions="nvim ~/.config/vale/george/spelling-exceptions.txt"
 alias gr="gh dash"
 alias ccusage="npx ccusage@latest"
@@ -169,7 +171,7 @@ if [ -f ~/.config/secrets.sh ]; then
 fi
 
 # Load custom configs from ~/.zsh/
-for file in ~/.zsh/*.zsh; do [[ -r "$file" ]] && source "$file"; done
+for file in ~/.zsh/*.zsh(N); do [[ -r "$file" ]] && source "$file"; done
 
 eval "$(atuin init zsh --disable-up-arrow)"
 

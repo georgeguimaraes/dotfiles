@@ -1,0 +1,8 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+set -euo pipefail
+
+if [ "$(getent passwd "$USER" | cut -d: -f7)" != /usr/bin/zsh ]; then
+  sudo chsh -s /usr/bin/zsh "$USER"
+fi
+{{ end -}}

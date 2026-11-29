@@ -1,0 +1,10 @@
+
+[[ -r "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+{{- if eq .chezmoi.os "linux" }}
+
+if [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
+# mise shims before brew, so brew dependencies such as node and python3 do not win
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+{{- end }}

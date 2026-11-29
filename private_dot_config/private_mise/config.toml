@@ -1,7 +1,0 @@
-[tools]
-erlang = "latest"
-elixir = "latest"
-node = "lts"
-cargo-binstall = "latest"
-"cargo:tuicr" = "latest"
-"pipx:git-filter-repo" = "latest"

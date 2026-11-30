@@ -923,19 +923,23 @@
   # Context color when running with privileges.
   typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND=178
   # Context color without privileges, local or in SSH: one color per machine.
-  case ${(%):-%m} in
-    rocinante) typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=111 ;;  # blue
-    raptor)    typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=215 ;;  # orange
-    cudabox)   typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=114 ;;  # green
-    *)         typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=176 ;;  # pink, any other machine
+  # The machine label is the short hostname, unless the machine has a nickname here.
+  local host_label=${(%):-%m}
+  case $host_label in
+    rocinante)         typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=111 ;;  # blue
+    raptor)            typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=215 ;;  # orange
+    cudabox)           typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=114 ;;  # green
+    GeorgeMacBook-Pro) typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=141      # purple
+                       host_label=work ;;
+    *)                 typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=176 ;;  # pink, any other machine
   esac
 
-  # Context format when running with privileges: bold user@hostname.
-  typeset -g POWERLEVEL9K_CONTEXT_ROOT_TEMPLATE='%B%n@%m'
-  # Context format in SSH without privileges: hostname only, the user is always george.
-  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_TEMPLATE='%m'
-  # Default context format (no privileges, no SSH): hostname only.
-  typeset -g POWERLEVEL9K_CONTEXT_TEMPLATE='%m'
+  # Context format when running with privileges: bold user@label.
+  typeset -g POWERLEVEL9K_CONTEXT_ROOT_TEMPLATE="%B%n@$host_label"
+  # Context format in SSH without privileges: label only, the user is always george.
+  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_TEMPLATE="$host_label"
+  # Default context format (no privileges, no SSH): label only.
+  typeset -g POWERLEVEL9K_CONTEXT_TEMPLATE="$host_label"
 
   # Always show the hostname, so the prompt says which machine this is (rocinante, raptor...).
 

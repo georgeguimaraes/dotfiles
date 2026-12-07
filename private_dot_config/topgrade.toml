@@ -4,7 +4,7 @@ assume_yes = true
 
 [git]
 arguments = "--rebase --autostash"
-repos = ["~/.config/nvim", "~/.fzf/fzf-git.sh"]
+repos = ["~/.config/nvim"]
 
 [containers]
 ignored_containers = ["ngen-*", "otel-test-*"]

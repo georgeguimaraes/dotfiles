@@ -1,5 +1,5 @@
 [misc]
-disable = ["mas", "gem", "ruby_gems", "pip3", "yarn"]
+disable = ["mas", "gem", "ruby_gems", "pip3", "yarn", "github_cli_skills"]
 assume_yes = true
 
 [git]

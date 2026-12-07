@@ -44,3 +44,5 @@ _fzf_comprun() {
 
 # Initialize FZF
 eval "$(fzf --zsh)"
+
+[[ -f ~/.fzf/fzf-git.sh/fzf-git.sh ]] && source ~/.fzf/fzf-git.sh/fzf-git.sh

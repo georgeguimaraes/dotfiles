@@ -5,7 +5,6 @@ README.md
 .aws
 .claude
 .codex
-.fzf.zsh
 .zsh/aws.zsh
 AGENTS.md
 Library

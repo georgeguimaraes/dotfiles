@@ -22,6 +22,16 @@ Write in ASD-STE100 Simplified Technical English: PR titles and descriptions, co
 - Code review comments keep the conventional-comments format below. Write their text in STE.
 - Exception, short acks: when a maintainer asks for a change and you did exactly that, reply casually in a few words ("sure. done!", "good catch, fixed"). Don't restate or explain the change. Write more only if the change differs from the ask, you need a decision, or you disagree.
 
+### Writing on my behalf
+
+Applies to everything written as me: PR and issue comments, replies, Slack messages, emails.
+
+- Put one idea in each paragraph, for example: what is already true, the reason for my choice, the open question.
+- Leave out how I checked something (tests, benchmarks, traces), unless the reader asked for it.
+- Use the reader's terms: describe behavior in the API or product they know, not in internal mechanics.
+- When I need a decision, end with one open question that asks for their opinion ("Do you think it makes sense in this PR?"). Do not give them a list of options to pick from.
+- Keep replies under 80 words.
+
 ## Chat replies to George
 
 Replies to George in the session are casual, direct and conversational: short paragraphs, contractions, informal transitions ("that said", "so", "anyway"). No em dashes, semicolons, formal connectors or LLM fluff. Light on hedging. Smileys :) are fine, no other emoji. Reference specifics to ground arguments.
@@ -59,6 +69,22 @@ Only post comments on things that actually matter: correctness bugs, real perf g
 - No closing offers in PR descriptions, like "Happy to split this into smaller PRs" or "happy to change X if you prefer". End on the last piece of content
 - Remove unnecessary comments from code you wrote before committing
 - Screenshots and videos in PRs, issues and comments: use `gh ... --attach './shot.png#alt text'` (gh 2.99+, on `gh pr create|edit|comment` and `gh issue create|edit|comment`). A body reference `![alt](./shot.png)` gets the uploaded URL in place. Files the body does not reference go at the end. Never upload through the GitHub web editor.
+
+### PR descriptions
+
+The reviewer reads the diff right after the description. So the description carries only what the diff can't: why the change exists, and what changes for the people who use the code. Each sentence must tell the reviewer something they would miss if it were gone.
+
+- Lead with the problem as the user or caller sees it (return values, errors, timings), not the internal objects that cause it. "`run` returns `{:ok, ...}` when the device runs out of memory" beats "the error is the status of the ready future of each result buffer".
+- State the change in one sentence. Don't walk through the mechanism: the diff and its code comments show it.
+- Add only what the diff can't show: a behavior change for callers, a non-obvious constraint or tradeoff, one number that proves the fix.
+- Leave out: lists of tests, full benchmark tables, how you verified it, things a code comment already says, and guarantees that existed before the change.
+- After the draft, do a subtractive pass, like for code: delete each sentence the reviewer wouldn't miss, and repeat until nothing more can go. Cut, don't reorganize.
+
+The shape to aim for:
+
+> On CUDA, `EXLA.Executable.run/3` returns `{:ok, buffers}` when the device runs out of memory, so `EXLA.jit` never raises `EXLA.OutOfMemoryError`. This PR returns the error.
+>
+> The out of memory tests now run with `async: false`. After a failed allocation, XLA stalls the device for 10 seconds, and other CUDA tests timed out.
 
 ## Testing
 
@@ -114,7 +140,8 @@ Failure modes to check before opening a PR:
 - Instance-patching: a reviewer flagged N spots but the class has more members. Grep for the shared mechanism and sweep every site.
 - Copied lists: dependency lists (path filters, cache keys, configs) written by copying an existing list instead of tracing what the consumer actually reads.
 - Green-but-wrong: CI passes while behavior silently regressed. The numbers catch what re-reading the diff can't.
+- Removed guarantees: when a change weakens what callers can assume (ordering, timing, ownership, when work is done, what is immutable), write the old guarantee in one sentence. Then find every place that relied on it, not only the one that broke. Check every boundary where data leaves the system's control: raw pointers, FFI, IPC, callbacks, other processes. Read the existing tests in the touched files as the spec of what users rely on.
 
-Re-reading my own diff re-confirms the assumptions that produced the bug. For fresh eyes: run /review before opening any non-trivial PR (skip only typo-level and docs-only changes), and review at the plan stage for structural changes (an error there costs a paragraph, not a rewrite). Give verifier subagents a falsifiable charter ("try to refute this, flag only correctness-affecting gaps"), never open-ended critique.
+Re-reading my own diff re-confirms the assumptions that produced the bug. For fresh eyes: run /review before opening any non-trivial PR (skip only typo-level and docs-only changes), and review at the plan stage for structural changes (an error there costs a paragraph, not a rewrite). Give verifier subagents a falsifiable charter ("try to refute this, flag only correctness-affecting gaps"), never open-ended critique. When the change removes a guarantee, hand the reviewer the old guarantee, not the fix: "This change removes the guarantee X. Find code, in this repo or in its users, that depends on X and now breaks. Ignore whether the diff itself is correct." A reviewer that never sees my framing can't anchor on it.
 
 If blocked after 2-3 attempts on the same problem, stop and present findings instead of continuing to guess.

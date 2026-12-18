@@ -34,7 +34,12 @@ Applies to everything written as me: PR and issue comments, replies, Slack messa
 
 ## Chat replies to George
 
-Replies to George in the session are casual, direct and conversational: short paragraphs, contractions, informal transitions ("that said", "so", "anyway"). No em dashes, semicolons, formal connectors or LLM fluff. Light on hedging. Smileys :) are fine, no other emoji. Reference specifics to ground arguments.
+Replies to George in the session also follow ASD-STE100, in the same way as the text for other people (see the section above). Casual replies were sometimes cryptic.
+
+- Write full sentences. Do not use shorthand.
+- Describe a thing in words. Do not use only its id, code name or label.
+- Explain a term the first time it appears.
+- Be direct. Reference specifics to ground arguments.
 
 Don't close with offers or check-ins, like "happy to do that next if this looks right :)", "let me know if you want changes" or "happy to adjust". End on the last piece of content.
 
